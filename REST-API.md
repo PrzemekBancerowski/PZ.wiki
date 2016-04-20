@@ -27,6 +27,34 @@ Przykładowa odpowiedź:
  } 
 ``` 
 
+## POST users/login
+Logowanie użytkownika.
+URL zasobu:
+```
+    http://localhost:8080/HostMonitor/api/users/login
+```
+Parametry:
+* email – adres e-mailowy użytkownika logującego się w serwisie.
+* password – zaszyfrowane hasło zdefiniowane przez użytkownika
+
+Przykładowe zapytanie:
+```
+    {  
+      "email":"user@example.com",  
+      "password":"1a1dc91c907325c69271ddf0c944bc72"  
+    }  
+```
+
+Przykładowa odpowiedź:
+```
+ HTTP/1.1 200 OK
+ Content-Type: application/ json  
+  
+ {  
+   "userId": "bbb7618f-f59b-4a9d-b60f-7f2a50f9685b",  
+   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
+ } 
+``` 
  
 ## GET /users/{token}/measurements
 Pobiera wszystkie podstawowe informacje (nazwa, id oraz parametry bez wartości) o pomiarach prostych i złożonych zdefiniowanych przez użytkownika o podanym tokenie.  
@@ -97,7 +125,7 @@ Content-Type: application/ json
 ## POST /measurements
 Tworzy nowy pomiar w bazie. W ciele wiadomości musi przesłany być token, który służy do poprawnego przypisana nowego pomiaru do aktualnie zalogowanego użytkownika.
 
-## UPDATE /measurements/{id}
+## PUT /measurements/{id}
 Aktualizuje pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
 
 ## DELETE /measurements/{id}
