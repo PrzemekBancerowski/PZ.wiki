@@ -22,7 +22,7 @@ Przykładowa odpowiedź:
  Content-Type: application/ json  
   
  {  
-   "userId": "bbb7618f-f59b-4a9d-b60f-7f2a50f9685b",  
+   "userId": "3",  
    "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
  } 
 ``` 
