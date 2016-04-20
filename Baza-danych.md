@@ -1,0 +1,1 @@
+![Diagram Bazy](http://imgh.us/Baza.svg)
