@@ -125,4 +125,4 @@ Przykłady użycia:
 ```
 /hosts/16/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
 ```
-Pomiary z wybranego okresu czasu dla hosts o id=16.
+Pomiary z wybranego okresu czasu dla hosta o id=16.
