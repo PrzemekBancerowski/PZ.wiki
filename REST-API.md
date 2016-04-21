@@ -56,20 +56,20 @@ Przykładowa odpowiedź:
  } 
 ``` 
  
-## GET /users/{token}/measurements
+## GET /measurements
 Pobiera wszystkie podstawowe informacje (nazwa, id oraz parametry bez wartości) o pomiarach prostych i złożonych zdefiniowanych przez użytkownika o podanym tokenie.  
 
 URL zasobu:
 ```
-    http://localhost:8080/HostMonitor/api/users/{token}/measurements 
+    http://localhost:8080/HostMonitor/api/measurements 
 ```
 
 Parametry:
-* brak
+* token
 
 Przykładowe zapytanie:
 ```
-    http://localhost:8080/HostMonitor/api/users/350f33d0-0704-4cc2-98ed-b407fbaf17a8/measurements 
+    http://localhost:8080/HostMonitor/api/measurements 
 ```
 
 Przykładowa odpowiedź:
@@ -88,20 +88,20 @@ Content-Type: application/ json
     }
 ]
 ```
-## GET /users/{token}/measurements/{id}
+## GET /measurements/{id}
 Pobiera pełne informacje na temat pomiaru o podanym id. Zwraca poprawne dane tylko wtedy jeśli właściciel tokenu jest również właścicielem żądanego pomiaru.
 
 URL zasobu:
 ```
-http://localhost:8080/HostMonitor/api/users/{token}/measurements/{id}
+http://localhost:8080/HostMonitor/api/measurements/{id}
 ```
 
 Parametry:
-* brak
+* token
 
 Przykładowe zapytanie:
 ```
-http://localhost:8080/HostMonitor/api/users/350f33d0-0704-4cc2-98ed-b407fbaf17a8/measurements 
+http://localhost:8080/HostMonitor/api/measurements 
 ```
 
 Przykładowa odpowiedź:
