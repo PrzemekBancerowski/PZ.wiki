@@ -131,26 +131,26 @@ Aktualizuje pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi
 ## DELETE /measurements/{id}
 Usuwa pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
 
-## GET /sensors
+## GET /hosts
 Pobiera informacje o hostach i ich zasobach. Domyślnie pobierane jest 10 ostatnich pomiarów z sensora.  
 Przykłady użycia:
 ```
-/sensors/?name=’*zeus*’&last=100
+/hosts/?name=’*zeus*’&last=100
 ```
 100 ostatnich pomiarów tylko dla hostów mających w nazwie “zeus”
 ```
-/sensors/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
+/hosts/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
 ```
 Pomiary z wybranego okresu czasu dla wszystkich hostów
 
-## GET /sensors/{id}
+## GET /hosts/{id}
 Pobiera informacje o hoście i jego zasobach. Domyślnie pobierane jest 10 ostatnich pomiarów z sensora.  
 Przykłady użycia:
 ```
-/sensors/5/?last=100
+/hosts/5/?last=100
 ```
 100 ostatnich pomiarów dla hosta o id = 5.
 ```
-/sensors/16/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
+/hosts/16/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
 ```
 Pomiary z wybranego okresu czasu dla hosta o id=16.
