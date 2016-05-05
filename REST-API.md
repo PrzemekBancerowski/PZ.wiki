@@ -1,61 +1,5 @@
-## POST users/create
-Tworzy nowego użytkownika w bazie, nadając mu unikalny token.  
-URL zasobu:
-```
-    http://localhost:8080/HostMonitor/api/users/create
-```
-Parametry:
-* email – adres e-mailowy użytkownika rejestrującego się w serwisie będący jednocześnie jego loginem.
-* password – zaszyfrowane hasło zdefiniowane przez użytkownika
+# API Monitora
 
-Przykładowe zapytanie:
-```
-    {  
-      "email":"user@example.com",  
-      "password":"1a1dc91c907325c69271ddf0c944bc72"  
-    }  
-```
-
-Przykładowa odpowiedź:
-```
- HTTP/1.1 201 Created  
- Content-Type: application/ json  
-  
- {  
-   "userId": "3",  
-   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
- } 
-``` 
-
-## POST users/login
-Logowanie użytkownika.
-URL zasobu:
-```
-    http://localhost:8080/HostMonitor/api/users/login
-```
-Parametry:
-* email – adres e-mailowy użytkownika logującego się w serwisie.
-* password – zaszyfrowane hasło zdefiniowane przez użytkownika
-
-Przykładowe zapytanie:
-```
-    {  
-      "email":"user@example.com",  
-      "password":"1a1dc91c907325c69271ddf0c944bc72"  
-    }  
-```
-
-Przykładowa odpowiedź:
-```
- HTTP/1.1 200 OK
- Content-Type: application/ json  
-  
- {  
-   "userId": "bbb7618f-f59b-4a9d-b60f-7f2a50f9685b",  
-   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
- } 
-``` 
- 
 ## GET /measurements
 Pobiera wszystkie podstawowe informacje (nazwa, id oraz parametry bez wartości) o pomiarach prostych i złożonych zdefiniowanych przez użytkownika o podanym tokenie.  
 
@@ -154,3 +98,67 @@ Przykłady użycia:
 /hosts/16/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
 ```
 Pomiary z wybranego okresu czasu dla hosta o id=16.
+
+
+
+***
+# API WebServera
+
+## POST users/create
+Tworzy nowego użytkownika w bazie, nadając mu unikalny token.  
+URL zasobu:
+```
+    http://localhost:8080/HostMonitor/api/users/create
+```
+Parametry:
+* email – adres e-mailowy użytkownika rejestrującego się w serwisie będący jednocześnie jego loginem.
+* password – zaszyfrowane hasło zdefiniowane przez użytkownika
+
+Przykładowe zapytanie:
+```
+    {  
+      "email":"user@example.com",  
+      "password":"1a1dc91c907325c69271ddf0c944bc72"  
+    }  
+```
+
+Przykładowa odpowiedź:
+```
+ HTTP/1.1 201 Created  
+ Content-Type: application/ json  
+  
+ {  
+   "userId": "3",  
+   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
+ } 
+``` 
+
+## POST users/login
+Logowanie użytkownika.
+URL zasobu:
+```
+    http://localhost:8080/HostMonitor/api/users/login
+```
+Parametry:
+* email – adres e-mailowy użytkownika logującego się w serwisie.
+* password – zaszyfrowane hasło zdefiniowane przez użytkownika
+
+Przykładowe zapytanie:
+```
+    {  
+      "email":"user@example.com",  
+      "password":"1a1dc91c907325c69271ddf0c944bc72"  
+    }  
+```
+
+Przykładowa odpowiedź:
+```
+ HTTP/1.1 200 OK
+ Content-Type: application/ json  
+  
+ {  
+   "userId": "bbb7618f-f59b-4a9d-b60f-7f2a50f9685b",  
+   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
+ } 
+``` 
+ 
