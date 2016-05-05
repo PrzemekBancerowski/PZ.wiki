@@ -43,9 +43,6 @@ URL zasobu:
 ```
 http://localhost:8080/HostMonitor/api/measurements/{id}
 
-    {
-        "token":"350f33d0-0704-4cc2-98ed-b407fbaf17a8"
-    }
 ```
 
 Parametry:
@@ -53,7 +50,11 @@ Parametry:
 
 Przykładowe zapytanie:
 ```
-http://localhost:8080/HostMonitor/api/measurements 
+http://localhost:8080/HostMonitor/api/measurements/8
+
+    {
+        "token":"350f33d0-0704-4cc2-98ed-b407fbaf17a8"
+    }
 ```
 
 Przykładowa odpowiedź:
@@ -63,12 +64,32 @@ Content-Type: application/ json
 
 [
     {
-        "measId":1,
-        "measName": “pomiar A”
-    },
-    {
-        "measId":7,
-        "measName": “pomiar B”
+        "measName": “moj pomiar”,
+        "fromDate": "2016-04-15",
+        "toDate": "2016-04-20",
+        "interval": "500",
+        "sensors": [
+			{
+				"sensorName": "sensor1",
+				 "dataToBeMeasured": {
+					 "RAM": 1,
+					 "CPU": 1,
+					  ...
+					  ...
+					 "HDD": 0,
+				 }
+			},
+			{
+				"sensorName": "sensor2",
+				 "dataToBeMeasured": {
+					 "RAM": 0,
+					 "CPU": 1,
+					  ...
+					  ...
+					 "HDD": 1,
+				 }
+			}
+		]
     }
 ]
 ```
@@ -116,6 +137,12 @@ Tutaj proponuje wykorzystać autoryzację OAuth2
 http://www.ibm.com/developerworks/library/se-oauthjavapt2/
 
 Alternatywą może być zrobienie również restowego API do autoryzacji jak poniżej, ale wydaje się że ma to mniejszy sens, gdyż dr Baliś napisał:
+
+> Zasób /users jest niepotrzebny:
+> - Nie ma potrzeby zarządzania użytkownikami z poziomu REST API
+> - Tożsamość użytkownika (a więc i jego uprawnienia) będzie znana na
+> podstawie uwierzytelnienia: user najpierw się loguje, a kolejne
+> requesty zawierają uwierzytelnienie (np. w formie tokenów [1])
 
 
 ## POST users/
