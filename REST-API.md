@@ -13,7 +13,11 @@ Parametry:
 
 Przykładowe zapytanie:
 ```
-    http://localhost:8080/HostMonitor/api/measurements 
+    http://localhost:8080/HostMonitor/api/measurements
+
+    {
+        "token":"350f33d0-0704-4cc2-98ed-b407fbaf17a8"
+    }
 ```
 
 Przykładowa odpowiedź:
@@ -38,6 +42,10 @@ Pobiera pełne informacje na temat pomiaru o podanym id. Zwraca poprawne dane ty
 URL zasobu:
 ```
 http://localhost:8080/HostMonitor/api/measurements/{id}
+
+    {
+        "token":"350f33d0-0704-4cc2-98ed-b407fbaf17a8"
+    }
 ```
 
 Parametry:
@@ -102,13 +110,19 @@ Pomiary z wybranego okresu czasu dla hosta o id=16.
 
 
 ***
-# API WebServera
+# API WebServera (autoryzacja użytkownika)
 
-## POST users/create
+Tutaj proponuje wykorzystać autoryzację OAuth2
+http://www.ibm.com/developerworks/library/se-oauthjavapt2/
+
+Alternatywą może być zrobienie również restowego API do autoryzacji jak poniżej, ale wydaje się że ma to mniejszy sens, gdyż dr Baliś napisał:
+
+
+## POST users/
 Tworzy nowego użytkownika w bazie, nadając mu unikalny token.  
 URL zasobu:
 ```
-    http://localhost:8080/HostMonitor/api/users/create
+    http://localhost:8080/HostMonitor/api/users
 ```
 Parametry:
 * email – adres e-mailowy użytkownika rejestrującego się w serwisie będący jednocześnie jego loginem.
