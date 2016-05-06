@@ -136,6 +136,8 @@ Pomiary z wybranego okresu czasu dla hosta o id=16.
 Tutaj proponuje wykorzystać autoryzację OAuth2
 http://www.ibm.com/developerworks/library/se-oauthjavapt2/
 
+http://stackoverflow.com/questions/15051712/how-to-do-authentication-with-a-rest-api-right-browser-native-clients
+
 Alternatywą może być zrobienie również restowego API do autoryzacji jak poniżej, ale wydaje się że ma to mniejszy sens, gdyż dr Baliś napisał:
 
 > Zasób /users jest niepotrzebny:
