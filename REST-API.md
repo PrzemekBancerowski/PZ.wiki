@@ -104,6 +104,9 @@ Aktualizuje pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi
 ## DELETE /measurements/{id}
 Usuwa pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
 
+## GET /measurements/{id}/data
+Dla istniejącego pomiaru złożonego o {id}, pobiera wszystkie pomiary dla zdefiniowanych sensorów z podanego okresu itd. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
+
 ## GET /hosts
 Pobiera informacje o hostach i ich zasobach. Domyślnie pobierane jest 10 ostatnich pomiarów z sensora.  
 Przykłady użycia:
@@ -133,7 +136,10 @@ Pomiary z wybranego okresu czasu dla hosta o id=16.
 ***
 # API WebServera (autoryzacja użytkownika)
 
-Tutaj proponuje wykorzystać autoryzację OAuth2
+**Generalnie sugeruje tutaj wykorzystanie podstawowej metody autoryzacji opisanej tutaj:**
+**https://templth.wordpress.com/2015/01/05/implementing-authentication-with-tokens-for-restful-applications/**
+
+Oczywiscie można też wykorzystać autoryzację OAuth2
 http://www.ibm.com/developerworks/library/se-oauthjavapt2/
 
 http://stackoverflow.com/questions/15051712/how-to-do-authentication-with-a-rest-api-right-browser-native-clients
