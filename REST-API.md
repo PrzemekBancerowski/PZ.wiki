@@ -58,7 +58,6 @@ curl http://localhost:8080/HostMonitor/api/measurements/8 \
 HTTP/1.1 200 OK
 Content-Type: application/ json
 
-[
     {
         "measName": “moj pomiar”,
         "fromDate": "2016-04-15",
@@ -87,7 +86,6 @@ Content-Type: application/ json
 			}
 		]
     }
-]
 ```
 
  
@@ -106,7 +104,10 @@ http://localhost:8080/HostMonitor/api/measurements/
 <td valign="top"><b>measName</b><br><i>required</i></td>
 <td>Nazwa pomiaru złożonego<br><br><i>Przykład: Pomiar1</i></td>
 </tr>
-
+<tr>
+<td valign="top"><b>monitorId</b><br><i>required</i></td>
+<td>Id monitora do którego należy pomiar złożony<br><br><i>Przykład: 5</i></td>
+</tr>
 <tr>
 <td valign="top"><b>fromDate</b><br><i>required</i></td>
 <td>Data od której pobrane będą pomiary<br><br><i>Przykład: 2016-04-15</i></td>
@@ -138,7 +139,7 @@ curl http://localhost:8080/HostMonitor/api/measurements/ \
         "interval": 500,
         "sensors": [
 			{
-				"sensorId": "1",
+				"sensorId": 1,
 				 "dataToBeMeasured": {
 					 "RAM": 1,
 					 "CPU": 1,
@@ -148,7 +149,7 @@ curl http://localhost:8080/HostMonitor/api/measurements/ \
 				 }
 			},
 			{
-				"sensorId": "2",
+				"sensorId": 2,
 				 "dataToBeMeasured": {
 					 "RAM": 0,
 					 "CPU": 1,
@@ -163,18 +164,18 @@ curl http://localhost:8080/HostMonitor/api/measurements/ \
 
 ### Przykładowa odpowiedź:
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 Created
 Content-Type: application/ json
 
-[
     {
         "measName": “moj pomiar”,
+        "monitorId": 5
         "fromDate": "2016-04-15",
         "toDate": "2016-04-20",
         "interval": "500",
         "sensors": [
 			{
-				"sensorName": "sensor1",
+				"sensorId": 1,
 				 "dataToBeMeasured": {
 					 "RAM": 1,
 					 "CPU": 1,
@@ -184,7 +185,7 @@ Content-Type: application/ json
 				 }
 			},
 			{
-				"sensorName": "sensor2",
+				"sensorId": 2,
 				 "dataToBeMeasured": {
 					 "RAM": 0,
 					 "CPU": 1,
@@ -195,12 +196,11 @@ Content-Type: application/ json
 			}
 		]
     }
-]
 ```
 
 
 ## PUT /measurements/{id}
-Aktualizuje pomiar o {id}. Aby operacja się powiodła, w nagłowku wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
+Aktualizuje pomiar o {id}. Aby operacja się powiodła, w nagłówku wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
 
 ## DELETE /measurements/{id}
 Usuwa pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
