@@ -13,7 +13,7 @@ https://boiling-refuge-92080.herokuapp.com/hosts
 Host i sensory podpiete do monitora
 
 Przykladowy Response:
-{
+`{
   "hosts": {
     "host1": [
       "sensor6",
@@ -26,7 +26,7 @@ Przykladowy Response:
       "sensor9"
     ]
   }
-}
+}`
 
 ## GET /sensors/{sensorId}
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6
@@ -34,7 +34,7 @@ https://boiling-refuge-92080.herokuapp.com/sensors/sensor6
 Metadane dotyczace sensora.
 
 Przykladowy response:
-{
+`{
   "SensorId": "sensor6",
   "Name": "sensor6name",
   "Vendor": "vendor6",
@@ -47,7 +47,7 @@ Przykladowy response:
   "Hostname": "host1",
   "Dns": "dns1",
   "CreatedOn": "4000000000"
-}
+}`
 
 
 ## GET /sensorDetails?SensorId=<sensorId>&Measurement=<measure>&MaxCount=<count>&StartTime=<starttime>&EndTime=<endtime>
@@ -59,9 +59,9 @@ MaxCount - limit danych, opcjonalne, jezeli null to pobiera wszystkie pomiary
 Measurement - wymagany, mozliwe wartosci "CPU", "Network", "Memory".
 
 Przykladowy response:
-{
+`{
   "values": [ 100, 200, 300, 400 ]
-}
+}`
 
 
 ## POST /sensorDetails/complex
@@ -69,7 +69,7 @@ https://boiling-refuge-92080.herokuapp.com/sensorDetails/complex
 
 Zlozone pomiary sensorow.
 Przykladowy payload:
-{
+`{
   "Operation" : "Summary",
   "Measure" : "CPU",
   "StartTime": 0,
@@ -78,7 +78,7 @@ Przykladowy payload:
     { "id" : "sensor6", "name" : "myname"},
      { "id" : "sensor4", "name" : "myname"}
   ]
-}
+}`
 
 Mozliwe operacje: Summary, Average, Min, Max
 Mozliwe measure: CPU, Memory, Network
@@ -87,9 +87,9 @@ sensors - lista sensorow ktora ma podlegac zlozonej operacji
 Wyniki wszystkich sensorow w danym czasie sa przetwarzane zgodnie z operacja i zwracany jest wynik.
 
 Przykladowy resultat:
-{
+`{
   "Value": 100
-}
+}`
 
 
 ***
