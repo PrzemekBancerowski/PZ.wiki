@@ -1,33 +1,95 @@
 # API Monitora
+Adres serwera: https://boiling-refuge-92080.herokuapp.com
 
+## GET /hello
+https://boiling-refuge-92080.herokuapp.com/hello
 
-## GET /measurements/{id}/data
-Dla istniejącego pomiaru złożonego o {id}, pobiera wszystkie pomiary dla zdefiniowanych sensorów z podanego okresu itd. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
+Welcome message :+1: . Test czy rest-service dziala
+
 
 ## GET /hosts
-Pobiera informacje o hostach i ich zasobach. Domyślnie pobierane jest 10 ostatnich pomiarów z sensora.  
-Przykłady użycia:
-```
-/hosts/?name=’*zeus*’&last=100
-```
-100 ostatnich pomiarów tylko dla hostów mających w nazwie “zeus”
-```
-/hosts/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
-```
-Pomiary z wybranego okresu czasu dla wszystkich hostów
+https://boiling-refuge-92080.herokuapp.com/hosts
 
-## GET /hosts/{id}
-Pobiera informacje o hoście i jego zasobach. Domyślnie pobierane jest 10 ostatnich pomiarów z sensora.  
-Przykłady użycia:
-```
-/hosts/5/?last=100
-```
-100 ostatnich pomiarów dla hosta o id = 5.
-```
-/hosts/16/?fromDate=’2016-03-01’&dueDate=’2016-03-14’
-```
-Pomiary z wybranego okresu czasu dla hosta o id=16.
+Host i sensory podpiete do monitora
 
+Przykladowy Response:
+{
+  "hosts": {
+    "host1": [
+      "sensor6",
+      "sensor5",
+      "sensor4"
+    ],
+    "host2": [
+      "sensor8",
+      "sensor7",
+      "sensor9"
+    ]
+  }
+}
+
+## GET /sensors/{sensorId}
+https://boiling-refuge-92080.herokuapp.com/sensors/sensor6
+
+Metadane dotyczace sensora.
+
+Przykladowy response:
+{
+  "SensorId": "sensor6",
+  "Name": "sensor6name",
+  "Vendor": "vendor6",
+  "Version": "v1",
+  "Architecture": "arch",
+  "CpuModel": "core 3",
+  "CpuVendor": "intel",
+  "CpuCores": "3",
+  "CpuCache": "cache1",
+  "Hostname": "host1",
+  "Dns": "dns1",
+  "CreatedOn": "4000000000"
+}
+
+
+## GET /sensorDetails?SensorId=<sensorId>&Measurement=<measure>&MaxCount=<count>&StartTime=<starttime>&EndTime=<endtime>
+https://boiling-refuge-92080.herokuapp.com/sensorDetails/simple?SensorId=sensor6&Measurement=CPU&MaxCount=100&StartTime=0&EndTime=100000000000
+
+Proste pomiary danego sensora. 
+StartDate i EndDate opcjonalne (jezeli null to przyjmowany jest odpowiednio 0 lub akutalna data), podawane sa w postaci timestampu.
+MaxCount - limit danych, opcjonalne, jezeli null to pobiera wszystkie pomiary 
+Measurement - wymagany, mozliwe wartosci "CPU", "Network", "Memory".
+
+Przykladowy response:
+{
+  "values": [ 100, 200, 300, 400 ]
+}
+
+
+## POST /sensorDetails/complex
+https://boiling-refuge-92080.herokuapp.com/sensorDetails/complex
+
+Zlozone pomiary sensorow.
+Przykladowy payload:
+{
+  "Operation" : "Summary",
+  "Measure" : "CPU",
+  "StartTime": 0,
+  "EndTime" : 100000000000,
+  "sensors" : [ 
+    { "id" : "sensor6", "name" : "myname"},
+     { "id" : "sensor4", "name" : "myname"}
+  ]
+}
+
+Mozliwe operacje: Summary, Average, Min, Max
+Mozliwe measure: CPU, Memory, Network
+StartTime, EndTime opcjonalne, w postaci timestampu, jezeli null to przjmowane sa odpowienio 0 lub akutalna data.
+sensors - lista sensorow ktora ma podlegac zlozonej operacji
+Wyniki wszystkich sensorow w danym czasie sa przetwarzane zgodnie z operacja i zwracany jest wynik.
+
+Przykladowy resultat:
+{
+  "Value": 100
+}
 
 
 ***
