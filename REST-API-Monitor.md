@@ -63,7 +63,7 @@ https://boiling-refuge-92080.herokuapp.com/sensorDetails/simple?SensorId=sensor6
 
 Proste pomiary danego sensora. 
 StartDate i EndDate opcjonalne (jezeli null to przyjmowany jest odpowiednio 0 lub akutalna data), podawane sa w postaci timestampu.
-MaxCount - limit danych, opcjonalne, jezeli null to pobiera wszystkie pomiary 
+MaxCount - limit danych, opcjonalne, jezeli null to pobiera wszystkie pomiary.
 Measurement - wymagany, mozliwe wartosci "CPU", "Network", "Memory".
 
 Przykladowy response:
@@ -97,10 +97,10 @@ Content-Type: application/ json
 }
 ```
 
-Mozliwe operacje: Summary, Average, Min, Max
-Mozliwe measure: CPU, Memory, Network
+Mozliwe operacje: Summary, Average, Min, Max.
+Mozliwe measure: CPU, Memory, Network.
 StartTime, EndTime opcjonalne, w postaci timestampu, jezeli null to przjmowane sa odpowienio 0 lub akutalna data.
-sensors - lista sensorow ktora ma podlegac zlozonej operacji
+sensors - lista sensorow ktora ma podlegac zlozonej operacji.
 Wyniki wszystkich sensorow w danym czasie sa przetwarzane zgodnie z operacja i zwracany jest wynik.
 
 Przykladowy resultat:
