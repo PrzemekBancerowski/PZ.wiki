@@ -10,7 +10,7 @@ Welcome message :+1: . Test czy rest-service dziala
 ## GET /hosts
 https://boiling-refuge-92080.herokuapp.com/hosts
 
-Host i sensory podpiete do monitora
+Zwraca Hosty i ich sensoryId podpiete do monitora
 
 Przykladowy Response:
 ```
@@ -35,7 +35,7 @@ Content-Type: application/ json
 ## GET /sensors/{sensorId}
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6
 
-Metadane dotyczace sensora.
+Metadane dotyczace danego sensora.
 
 Przykladowy response:
 ```
@@ -80,6 +80,7 @@ Content-Type: application/ json
 https://boiling-refuge-92080.herokuapp.com/sensorDetails/complex
 
 Zlozone pomiary sensorow.
+
 Przykladowy payload:
 ```
 HTTP/1.1 200 OK
