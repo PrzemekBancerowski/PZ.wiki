@@ -9,6 +9,7 @@ Pobiera listę wszystkich dostępnych monitorów wraz z podpiętymi hostami.
 ```
 HTTP/1.1 200 OK
 Content-Type: application/ json
+{
   "monitors": [
     {
       "id":1,
@@ -19,8 +20,9 @@ Content-Type: application/ json
       "id":2,
       "name":"monitor2",
       "address":"http://monitor2.address"
-    },
+    }
   ]
+}
 ```
 
 
