@@ -127,7 +127,6 @@ Pobiera wszystkie dostęne hosty.
 
 Response:
 Mapa hostów, z informacją o podpiętych sensorach. Przykładowy response:
-`HTTP/1.1 200 OK`
 ```
 HTTP/1.1 200 OK
 Content-Type: application/ json
