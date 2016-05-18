@@ -171,8 +171,8 @@ Response:
 Wartość wynikowa pomiaru.
 
 
-### GET /hosts
-Pobiera wszystkie dostęne hosty.
+### GET /hosts/{monitorId}
+Pobiera wszystkie dostęne hosty dla monitora o id monitorId.
 
 Response:
 Mapa hostów, z informacją o podpiętych sensorach. Przykładowy response:
@@ -194,9 +194,6 @@ Content-Type: application/ json
   }
 }
 ```
-
-### GET /hosts/{monitorId}
-Pobiera wszystkie dostęne hosty dla monitora o id monitorId.
 
 Response j/w.
 
