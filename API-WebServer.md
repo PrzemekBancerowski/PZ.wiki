@@ -4,7 +4,7 @@ W nagłówkach wszystkich zapytań oprócz /users/login i /users/create musi prz
 
 ## Monitory
 ### GET /monitors
-Pobiera listę wszystkich dostępnych monitorów wraz z podpiętymi hostami.
+Pobiera listę wszystkich dostępnych monitorów.
 
 ```
 HTTP/1.1 200 OK
@@ -24,7 +24,8 @@ Content-Type: application/ json
   ]
 }
 ```
-
+### GET /monitors/{id}
+Pobiera informacje na temat danego monitora
 
 
 
