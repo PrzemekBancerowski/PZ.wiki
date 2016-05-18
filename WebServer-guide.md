@@ -1,4 +1,4 @@
-# Instalacja aplikacji - środowisko developerskie
+## Instalacja aplikacji - środowisko developerskie
 
 1.Zainstalować najnowszą wersję mavena zgodnie z instrukcją: **https://maven.apache.org/install.html** (nie zapomnijcie dodać wpisu w **PATH**)
 
