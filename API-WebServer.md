@@ -6,6 +6,7 @@ W nagłówkach wszystkich zapytań oprócz /users/login i /users/create musi prz
 ### GET /monitors
 Pobiera listę wszystkich dostępnych monitorów.
 
+Przykładowy response:
 ```
 HTTP/1.1 200 OK
 Content-Type: application/ json
@@ -27,7 +28,28 @@ Content-Type: application/ json
 ### GET /monitors/{id}
 Pobiera informacje na temat danego monitora
 
-
+Przykładowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+{
+  "id": 1,
+  "name": "monitor1",
+  "address": "http://monitor1.address",
+  "hosts": {
+    "host1": [
+      "sensor6",
+      "sensor5",
+      "sensor4"
+    ],
+    "host2": [
+      "sensor8",
+      "sensor7",
+      "sensor9"
+    ]
+  }
+}
+```
 
 ## Pomiary 
 
