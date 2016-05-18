@@ -135,9 +135,9 @@ Request:
 <td>Opis<br><br></td>
 </tr>
 <tr>
-<td valign="top"><b>SensorId</b><br><i>required</i></td>
+<td valign="top"><b>SensorId</b><br><i>optional</i></td>
 <td valign="top"><b>string</b><br></td>
-<td>Id sensora<br><br></td>
+<td>Id sensora. Jeśli null - pobiera z wszystkich dostępnych.<br><br></td>
 </tr>
 <tr>
 <td valign="top"><b>Measurement</b><br><i>required</i></td>
@@ -145,12 +145,12 @@ Request:
 <td>Rodzaj pomiaru <br><br><i>Możliwe wartości: CPU, MEMORY, NETWORK</i></td>
 </tr>
 <tr>
-<td valign="top"><b>StartTime</b><br><i>required</i></td>
+<td valign="top"><b>StartTime</b><br><i>optional</i></td>
 <td valign="top"><b>long</b><br></td>
 <td>Czas startu pomiaru w ms.</td>
 </tr>
 <tr>
-<td valign="top"><b>EndTime</b><br><i>required</i></td>
+<td valign="top"><b>EndTime</b><br><i>optional</i></td>
 <td valign="top"><b>long</b><br></td>
 <td>Czas końca pomiaru w ms</td>
 </tr>
