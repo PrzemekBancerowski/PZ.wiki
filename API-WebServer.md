@@ -128,21 +128,24 @@ Pobiera wszystkie dostęne hosty.
 Response:
 Mapa hostów, z informacją o podpiętych sensorach. Przykładowy response:
 `HTTP/1.1 200 OK`
-`Content-Type: application/ json`
-`{`
-  `"hosts": {`
-    `"host1": [`
-      `"sensor6",`
-      `"sensor5",`
-      `"sensor4"`
-    `],`
-    `"host2": [`
-      `"sensor8",`
-      `"sensor7",`
-      `"sensor9"`
-    `]`
-  `}`
-`}`
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+{
+  "hosts": {
+    "host1": [
+      "sensor6",
+      "sensor5",
+      "sensor4"
+    ],
+    "host2": [
+      "sensor8",
+      "sensor7",
+      "sensor9"
+    ]
+  }
+}
+```
 
 ## Autoryzacja użytkownika
 
