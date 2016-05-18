@@ -1,283 +1,193 @@
 # API WebServera
 
-## GET /measurements
-Pobiera wszystkie podstawowe informacje (nazwa, id oraz parametry bez wartości) o pomiarach prostych i złożonych zdefiniowanych przez użytkownika o podanym tokenie. Token przesyłany jest w nagłówku zapytania.
+W nagłówkach wszystkich zapytań oprócz /users/login i /users/create musi przychodzić token, zwracany przez webserver podczas logowania.
 
-### URL zasobu:
-```
-    http://localhost:8080/HostMonitor/api/measurements 
-```
+## Pomiary 
 
-### Parametry:
-* brak
+Aktualnie model pomiaru złożonego wygląda następująco:
 
-### Przykładowe zapytanie:
-```
-    curl http://localhost:8080/HostMonitor/api/measurements \
-        -H "Content-Type: application/json;charset=UTF-8" \
-        -H "Token: 350f33d0-0704-4cc2-98ed-b407fbaf17a8"
-```
-
-### Przykładowa odpowiedź:
-```
-HTTP/1.1 200 OK
-Content-Type: application/ json
-
-[
-    {
-        "measId":1,
-        "measName": “pomiar A”
-    },
-    {
-        "measId":7,
-        "measName": “pomiar B”
-    }
-]
-```
-## GET /measurements/{id}
-Pobiera pełne informacje na temat pomiaru o podanym id. Zwraca poprawne dane tylko wtedy jeśli właściciel tokenu jest również właścicielem żądanego pomiaru. Token przesyłany jest w nagłówku zapytania.
-
-### URL zasobu:
-```
-http://localhost:8080/HostMonitor/api/measurements/{id}
-
-```
-
-### Parametry:
-* brak
-
-### Przykładowe zapytanie:
-```
-curl http://localhost:8080/HostMonitor/api/measurements/8 \
-    -H "Content-Type: application/json;charset=UTF-8" \
-    -H "Token: 350f33d0-0704-4cc2-98ed-b407fbaf17a8"
-```
-
-### Przykładowa odpowiedź:
-```
-HTTP/1.1 200 OK
-Content-Type: application/ json
-
-    {
-        "measName": “moj pomiar”,
-        "fromDate": "2016-04-15",
-        "toDate": "2016-04-20",
-        "interval": 500,
-        "sensors": [
-			{
-				"sensorName": "sensor1",
-				 "dataToBeMeasured": {
-					 "RAM": 1,
-					 "CPU": 1,
-					  ...
-					  ...
-					 "HDD": 0,
-				 }
-			},
-			{
-				"sensorName": "sensor2",
-				 "dataToBeMeasured": {
-					 "RAM": 0,
-					 "CPU": 1,
-					  ...
-					  ...
-					 "HDD": 1,
-				 }
-			}
-		]
-    }
-```
-
- 
-## POST /measurements
-Tworzy nowy pomiar w bazie. W nagłówku zapytania musi przesłany być token, który służy do poprawnego przypisana nowego pomiaru do aktualnie zalogowanego użytkownika.
-
-### URL zasobu:
-```
-http://localhost:8080/HostMonitor/api/measurements/
-
-```
-
-### Parametry:
 <table>
 <tr>
-<td valign="top"><b>measName</b><br><i>required</i></td>
-<td>Nazwa pomiaru złożonego<br><br><i>Przykład: Pomiar1</i></td>
+<td valign="top"><b>nazwa pola</b><br></td>
+<td valign="top"><b>typ pola</b><br></td>
+<td>Opis<br><br></td>
 </tr>
 <tr>
-<td valign="top"><b>monitorId</b><br><i>required</i></td>
-<td>Id monitora do którego należy pomiar złożony<br><br><i>Przykład: 5</i></td>
+<td valign="top"><b>id</b><br><i>required</i></td>
+<td valign="top"><b>int</b><br></td>
+<td>Id pomiaru złożonego<br><br></td>
 </tr>
 <tr>
-<td valign="top"><b>fromDate</b><br><i>required</i></td>
-<td>Data od której pobrane będą pomiary<br><br><i>Przykład: 2016-04-15</i></td>
+<td valign="top"><b>measurementName</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Nazwa pomiaru złożonego<br><br></td>
 </tr>
 <tr>
-<td valign="top"><b>toDate</b><br><i>required</i></td>
-<td>Data do której pobierane będą pomiary<br><br><i>Przykład: 2016-04-20</i></td>
+<td valign="top"><b>operation</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Operacja, którą obsługuje pomiar złożony.<br><br><i>Możliwe wartości: AVERAGE, MAX, MIN, SUMMARY</i></td>
 </tr>
 <tr>
-<td valign="top"><b>interval</b><br><i>required</i></td>
-<td>Przerwa pomiędzy kolejnymi pomiarami pobranymi z bazy podawana w sekundach<br><br><i>Przykład: 500</i></td>
+<td valign="top"><b>measure</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Mierzony parametr<br><br><i>Możliwe wartości: CPU, MEMORY, NETWORK</i></td>
+</tr>
+<tr>
+<td valign="top"><b>startTime</b><br><i>required</i></td>
+<td valign="top"><b>long</b><br></td>
+<td>Czas startu pomiaru w ms<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>endTime</b><br><i>required</i></td>
+<td valign="top"><b>long</b><br></td>
+<td>Czas końca pomiaru w ms<br><br></td>
 </tr>
 <tr>
 <td valign="top"><b>sensors</b><br><i>required</i></td>
-<td>Tablica obiektów typu "sensor", każdy element zawiera id sensora z którego pobierane będą pomiary oraz strukturę dataToBeMeasured zawierająca informację o tym które podzespoły będą brane pod uwagę podczas pobierania pomiarów (0 - nie brany pod uwagę; 1 - brany pod uwagę)<br><br><i></i></td>
+<td valign="top"><b>date</b><br></td>
+<td>Tablica obiektów typu "sensor", których ma dotyczyć pomiar złożony<br><br><i></i></td>
 </tr>
 </table>
 
-### Przykładowe zapytanie:
-```
-curl http://localhost:8080/HostMonitor/api/measurements/ \
-    -H "Content-Type: application/json;charset=UTF-8" \
-    -H "Token: 350f33d0-0704-4cc2-98ed-b407fbaf17a8" \
-    -d {
-        "measName": “moj pomiar”,
-        "monitorId": 5
-        "fromDate": "2016-04-15",
-        "toDate": "2016-04-20",
-        "interval": 500,
-        "sensors": [
-			{
-				"sensorId": 1,
-				 "dataToBeMeasured": {
-					 "RAM": 1,
-					 "CPU": 1,
-					  ...
-					  ...
-					 "HDD": 0,
-				 }
-			},
-			{
-				"sensorId": 2,
-				 "dataToBeMeasured": {
-					 "RAM": 0,
-					 "CPU": 1,
-					  ...
-					  ...
-					 "HDD": 1,
-				 }
-			}
-		]
-    }
-```
 
-### Przykładowa odpowiedź:
-```
-HTTP/1.1 201 Created
-Content-Type: application/ json
+### GET /measurements
+Pobiera pełne informacje o pomiarach **złożonych** zdefiniowanych przez danego użytkownika.
 
-    {
-        "measName": “moj pomiar”,
-        "monitorId": 5
-        "fromDate": "2016-04-15",
-        "toDate": "2016-04-20",
-        "interval": "500",
-        "sensors": [
-			{
-				"sensorId": 1,
-				 "dataToBeMeasured": {
-					 "RAM": 1,
-					 "CPU": 1,
-					  ...
-					  ...
-					 "HDD": 0,
-				 }
-			},
-			{
-				"sensorId": 2,
-				 "dataToBeMeasured": {
-					 "RAM": 0,
-					 "CPU": 1,
-					  ...
-					  ...
-					 "HDD": 1,
-				 }
-			}
-		]
-    }
-```
+Response: Kolekcja pomiarów złożonych, wg modelu zdefiniowanego wyżej.
 
+### GET /measurements/{id}
+Pobiera pełne informacje na temat pomiaru złożonego o podanym id. Zwraca poprawne dane tylko wtedy jeśli właściciel tokenu jest również właścicielem żądanego pomiaru. 
 
-## PUT /measurements/{id}
-Aktualizuje pomiar o {id}. Aby operacja się powiodła, w nagłówku wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
-
-## DELETE /measurements/{id}
-Usuwa pomiar o {id}. Aby operacja się powiodła, w ciele wiadomości musi zostać wysłany token użytkownika, który jest “właścicielem” zdefiniowanego pomiaru.
-
-# Autoryzacja użytkownika
-**Generalnie sugeruje tutaj wykorzystanie podstawowej metody autoryzacji opisanej tutaj:**
-**https://templth.wordpress.com/2015/01/05/implementing-authentication-with-tokens-for-restful-applications/**
-
-Oczywiscie można też wykorzystać autoryzację OAuth2
-http://www.ibm.com/developerworks/library/se-oauthjavapt2/
-
-http://stackoverflow.com/questions/15051712/how-to-do-authentication-with-a-rest-api-right-browser-native-clients
-
-Alternatywą może być zrobienie również restowego API do autoryzacji jak poniżej, ale wydaje się że ma to mniejszy sens, gdyż dr Baliś napisał:
-
-> Zasób /users jest niepotrzebny:
-> - Nie ma potrzeby zarządzania użytkownikami z poziomu REST API
-> - Tożsamość użytkownika (a więc i jego uprawnienia) będzie znana na
-> podstawie uwierzytelnienia: user najpierw się loguje, a kolejne
-> requesty zawierają uwierzytelnienie (np. w formie tokenów [1])
-
-
-## POST users/
-Tworzy nowego użytkownika w bazie, nadając mu unikalny token.  
-URL zasobu:
-```
-    http://localhost:8080/HostMonitor/api/users
-```
-Parametry:
-* email – adres e-mailowy użytkownika rejestrującego się w serwisie będący jednocześnie jego loginem.
-* password – zaszyfrowane hasło zdefiniowane przez użytkownika
-
-Przykładowe zapytanie:
-```
-    {  
-      "email":"user@example.com",  
-      "password":"1a1dc91c907325c69271ddf0c944bc72"  
-    }  
-```
-
-Przykładowa odpowiedź:
-```
- HTTP/1.1 201 Created  
- Content-Type: application/ json  
-  
- {  
-   "userId": "3",  
-   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
- } 
-``` 
-
-## POST users/login
-Logowanie użytkownika.
-URL zasobu:
-```
-    http://localhost:8080/HostMonitor/api/users/login
-```
-Parametry:
-* email – adres e-mailowy użytkownika logującego się w serwisie.
-* password – zaszyfrowane hasło zdefiniowane przez użytkownika
-
-Przykładowe zapytanie:
-```
-    {  
-      "email":"user@example.com",  
-      "password":"1a1dc91c907325c69271ddf0c944bc72"  
-    }  
-```
-
-Przykładowa odpowiedź:
-```
- HTTP/1.1 200 OK
- Content-Type: application/ json  
-  
- {  
-   "userId": "bbb7618f-f59b-4a9d-b60f-7f2a50f9685b",  
-   "token": "350f33d0-0704-4cc2-98ed-b407fbaf17a8"  
- } 
-``` 
+Response: Pomiar złożony, wg modelu zdefiniowanego wyżej.
  
+### POST /measurements
+Tworzy nowy pomiar złożony w bazie danych. W ciele zapytania musi znaleźć się pomiar złożony, wg modelu.
+
+Response: Pomiar złożony z nadanym id.
+
+### DELETE /measurements/{id}
+Usuwa pomiar złożony z bazy.
+
+Response: brak / jeśli nie uda się usunąć zasobu poleci wyjątek.
+
+### PUT /measurements/{id}
+Aktualizuje pomiar o podanym id. W ciele zapytania powinien znajdować się uaktualniony model pomiaru złożonego.
+
+Response: Zaktualizowany pomiar złożony wg w/w modelu.
+
+### GET /measurement/simple?SensorId=&Measurement=&StartTime=&EndTime=&MaxCount=
+Dokonuje pomiaru prostego dla zadanych parametrów.
+
+Request:
+<table>
+<tr>
+<td valign="top"><b>nazwa pola</b><br></td>
+<td valign="top"><b>typ pola</b><br></td>
+<td>Opis<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>SensorId</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Id sensora<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>Measurement</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Rodzaj pomiaru <br><br><i>Możliwe wartości: CPU, MEMORY, NETWORK</i></td>
+</tr>
+<tr>
+<td valign="top"><b>StartTime</b><br><i>required</i></td>
+<td valign="top"><b>long</b><br></td>
+<td>Czas startu pomiaru w ms.</td>
+</tr>
+<tr>
+<td valign="top"><b>EndTime</b><br><i>required</i></td>
+<td valign="top"><b>long</b><br></td>
+<td>Czas końca pomiaru w ms</td>
+</tr>
+<tr>
+<td valign="top"><b>MaxCount</b><br><i>optional</i></td>
+<td valign="top"><b>int</b><br></td>
+<td>Limit danych. Jeżeli null - pobiera wszystkie pomiary<br><br></td>
+</tr>
+</table>
+
+Response:
+Kolekcja wartości zadanego pomiaru.
+
+### GET /measurement/complex/{id}
+Wykonuje pomiar złożony o podanym id.
+
+Response:
+Wartość wynikowa pomiaru.
+
+
+### GET /hosts
+Pobiera wszystkie dostęne hosty.
+
+Response:
+Mapa hostów, z informacją o podpiętych sensorach. Przykładowy response:
+`HTTP/1.1 200 OK`
+`Content-Type: application/ json`
+`{`
+  `"hosts": {`
+    `"host1": [`
+      `"sensor6",`
+      `"sensor5",`
+      `"sensor4"`
+    `],`
+    `"host2": [`
+      `"sensor8",`
+      `"sensor7",`
+      `"sensor9"`
+    `]`
+  `}`
+`}`
+
+## Autoryzacja użytkownika
+
+### POST /users
+Tworzy nowego użytkownika w bazie, nadając mu unikalny token. 
+
+Request:
+<table>
+<tr>
+<td valign="top"><b>nazwa pola</b><br></td>
+<td valign="top"><b>typ pola</b><br></td>
+<td>Opis<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>email</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Email użytkownika<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>password</b><br><i>required</i></td>
+<td valign="top"><b>string</b><br></td>
+<td>Hasło użytkownika użytkownika<br><br></td>
+</tr>
+<tr>
+</table>
+
+Response:
+<table>
+<tr>
+<td valign="top"><b>nazwa pola</b><br></td>
+<td valign="top"><b>typ pola</b><br></td>
+<td>Opis<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>token</b><br></td>
+<td valign="top"><b>string</b><br></td>
+<td>Token zarejestrowanego użytkownika<br><br></td>
+</tr>
+<tr>
+</table>
+
+### POST /users/login
+
+Metoda służąca do logowania się użytkownika. Request i response analogicznie jak wyżej.
+
+### GET /users/logout
+
+Metoda służąca do wylogowania się użytkownika.
