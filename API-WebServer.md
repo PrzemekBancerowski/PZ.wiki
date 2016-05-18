@@ -195,6 +195,11 @@ Content-Type: application/ json
 }
 ```
 
+### GET /hosts/{monitorId}
+Pobiera wszystkie dostęne hosty dla monitora o id monitorId.
+
+Response j/w.
+
 ## Autoryzacja użytkownika
 
 ### POST /users
