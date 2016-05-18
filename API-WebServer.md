@@ -2,6 +2,35 @@
 
 W nagłówkach wszystkich zapytań oprócz /users/login i /users/create musi przychodzić token, zwracany przez webserver podczas logowania.
 
+## Monitory
+### GET /monitors
+Pobiera listę wszystkich dostępnych monitorów wraz z podpiętymi hostami.
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+{
+  "monitors": {
+    "monitor1": [
+       "host1": [
+          "sensor6",
+          "sensor5",
+          "sensor4"
+        ],
+       "host2": [
+          "sensor8",
+          "sensor7",
+          "sensor9"
+        ]
+     ],
+    "monitor2": [...]
+  }
+}
+```
+
+
+
+
 ## Pomiary 
 
 Aktualnie model pomiaru złożonego wygląda następująco:
