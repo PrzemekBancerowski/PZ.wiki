@@ -18,3 +18,8 @@
 `mvn spring-boot:run`
 
 Domyślnie aplikacja działa na porcie **7755**. Aby zmienić port należy wyedytować plik **src/main/resources/application.yml** i zmienić pozycję server:port.
+
+## Uruchomienie testów
+
+Aby uruchomić testy należy wykonać w katalogu głównym polecenie:
+'mvn test'
