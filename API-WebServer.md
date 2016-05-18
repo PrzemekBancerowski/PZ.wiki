@@ -51,6 +51,29 @@ Content-Type: application/ json
 }
 ```
 
+### GET /hosts/{monitorId}
+Pobiera wszystkie dostęne hosty dla monitora o id monitorId.
+
+Response:
+Mapa hostów, z informacją o podpiętych sensorach. Przykładowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+{
+  "hosts": {
+    "host1": [
+      "sensor6",
+      "sensor5",
+      "sensor4"
+    ],
+    "host2": [
+      "sensor8",
+      "sensor7",
+      "sensor9"
+    ]
+  }
+}
+```
 ## Pomiary 
 
 Aktualnie model pomiaru złożonego wygląda następująco:
@@ -170,32 +193,6 @@ Wykonuje pomiar złożony o podanym id.
 Response:
 Wartość wynikowa pomiaru.
 
-
-### GET /hosts/{monitorId}
-Pobiera wszystkie dostęne hosty dla monitora o id monitorId.
-
-Response:
-Mapa hostów, z informacją o podpiętych sensorach. Przykładowy response:
-```
-HTTP/1.1 200 OK
-Content-Type: application/ json
-{
-  "hosts": {
-    "host1": [
-      "sensor6",
-      "sensor5",
-      "sensor4"
-    ],
-    "host2": [
-      "sensor8",
-      "sensor7",
-      "sensor9"
-    ]
-  }
-}
-```
-
-Response j/w.
 
 ## Autoryzacja użytkownika
 
