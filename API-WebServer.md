@@ -9,23 +9,18 @@ Pobiera listę wszystkich dostępnych monitorów wraz z podpiętymi hostami.
 ```
 HTTP/1.1 200 OK
 Content-Type: application/ json
-{
-  "monitors": {
-    "monitor1": [
-       "host1": [
-          "sensor6",
-          "sensor5",
-          "sensor4"
-        ],
-       "host2": [
-          "sensor8",
-          "sensor7",
-          "sensor9"
-        ]
-     ],
-    "monitor2": [...]
-  }
-}
+  "monitors": [
+    {
+      "id":1,
+      "name":"monitor1",
+      "address":"http://monitor1.address"
+    },
+    {
+      "id":2,
+      "name":"monitor2",
+      "address":"http://monitor2.address"
+    },
+  ]
 ```
 
 
