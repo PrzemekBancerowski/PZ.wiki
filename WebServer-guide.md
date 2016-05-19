@@ -22,4 +22,4 @@ Domyślnie aplikacja działa na porcie **7755**. Aby zmienić port należy wyedy
 ## Uruchomienie testów
 
 Aby uruchomić testy należy wykonać w katalogu głównym polecenie:
-'mvn test'
+`mvn test`
