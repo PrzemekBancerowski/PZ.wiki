@@ -1,0 +1,15 @@
+### 1. Niezbędne library do kompilacji klienta
+
+https://www.dropbox.com/s/varw4zstwh2hghm/lib.zip?dl=0
+lub wykonywalny jar
+https://www.dropbox.com/s/70v6sjytaenfs8v/AutomatedClient.jar?dl=0
+
+### 2. Zasada działania
+
+○ Klient czyta plik C:\hosts.dat w celu zaczytania listy serwerów
+○ Pobiera dwa argumenty wejściowe :
+   * "CPU" / "Memory" / "Network"
+   * Ilość wyświetlanych posortowanych danych z każdego hosta (jak polecenie top) w postaci integer'a
+○ Atakuje zaczytane adresy reqestem RESTowym oczekując na odpowiedź 
+○ Co 5 sekund odświeża wyświetlane dane
+○ Klient automatyczny sprawdza czy nie został podłączony nowy monitor / sensor 
