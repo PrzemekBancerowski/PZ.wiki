@@ -9,7 +9,7 @@ https://www.dropbox.com/s/70v6sjytaenfs8v/AutomatedClient.jar?dl=0
 ### 2. Zasada działania
 
 
-○ Klient czyta plik C:\hosts.dat w celu zaczytania listy serwerów
+○ Klient sprawdza plik C:\hosts.dat w celu zaczytania listy adresów monitorów
 
 ○ Pobiera dwa argumenty wejściowe :
 
