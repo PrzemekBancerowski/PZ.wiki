@@ -1,6 +1,148 @@
 # API WebServera
 
-W nagłówkach wszystkich zapytań oprócz /users/login i /users/create musi przychodzić token, zwracany przez webserver podczas logowania.
+# Typy wyliczeniowe
+## Measure TODO
+
+## MetricType 
+Rodzaj metryki. Dostępne wartości:
+SIMPLE  - metryka prosta
+COMPLEX - metryka złożona
+
+# Modele
+
+## MetricModel
+Model metryki (zarówno prostej jak i złożonej)
+
+<table>
+<tr>
+<td valign="top"><b>nazwa pola</b></td>
+<td valign="top"><b>typ pola</b></td>
+<td>Opis</td>
+</tr>
+<tr>
+<td valign="top"><b>id</b></td>
+<td valign="top"><b>String</b></td>
+<td>Id metryki</td>
+</tr>
+<tr>
+<td valign="top"><b>description</b></td>
+<td valign="top"><b>String</b></td>
+<td>Opis metryki<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>metricType</b></td>
+<td valign="top"><b>MetricType</b></td>
+<td>Rodzaj metryki</i></td>
+</tr>
+<tr>
+<td valign="top"><b>measure</b></td>
+<td valign="top"><b>Measure </b></td>
+<td>Mierzony parametr</td>
+</tr>
+<tr>
+<td valign="top"><b>userId</b></td>
+<td valign="top"><b>String</b></td>
+<td>Id właściciela pomiaru</td>
+</tr>
+<tr>
+<td valign="top"><b>interval</b></td>
+<td valign="top"><b>Integer</b></td>
+<td>Interwał czasowy pomiaru złożonego</td>
+</tr>
+<tr>
+<td valign="top"><b>windowSize</b></td>
+<td valign="top"><b>Integer</b></td>
+<td>Okno czasowe pomiaru złożonego</td>
+</tr>
+</table>
+
+## MonitorModel
+Model monitora
+
+<table>
+<tr>
+<td valign="top"><b>nazwa pola</b></td>
+<td valign="top"><b>typ pola</b></td>
+<td>Opis</td>
+</tr>
+<tr>
+<td valign="top"><b>id</b></td>
+<td valign="top"><b>String</b></td>
+<td>Id monitora</td>
+</tr>
+<tr>
+<td valign="top"><b>name</b></td>
+<td valign="top"><b>String</b></td>
+<td>Nazwa monitora<br><br></td>
+</tr>
+<tr>
+<td valign="top"><b>address</b></td>
+<td valign="top"><b>String</b></td>
+<td>Adres monitora</i></td>
+</tr>
+</table>
+
+## SensorModel 
+Model sensor
+
+<table>
+<tr>
+<td valign="top"><b>nazwa pola</b></td>
+<td valign="top"><b>typ pola</b></td>
+<td>Opis</td>
+</tr>
+<tr>
+<td valign="top"><b>id</b></td>
+<td valign="top"><b>String</b></td>
+<td>Id sensora</td>
+</tr>
+<tr>
+<td valign="top"><b>hostName</b></td>
+<td valign="top"><b>String</b></td>
+<td>Nazwa hosta</td>
+</tr>
+<tr>
+<td valign="top"><b>cpu</b></td>
+<td valign="top"><b>String</b></td>
+<td>Model procesora</i></td>
+</tr>
+<tr>
+<td valign="top"><b>cpuVendor</b></td>
+<td valign="top"><b>String</b></td>
+<td>Producent procesora</i></td>
+</tr>
+<tr>
+<td valign="top"><b>cpuCoreCount</b></td>
+<td valign="top"><b>Integer</b></td>
+<td>Ilość rdzeni procesora</i></td>
+</tr>
+<tr>
+<td valign="top"><b>memorySize</b></td>
+<td valign="top"><b>BigInteger </b></td>
+<td>Rozmiar pamięci</i></td>
+</tr>
+<tr>
+<td valign="top"><b>systemName</b></td>
+<td valign="top"><b>String</b></td>
+<td>Nazwa systemu</i></td>
+</tr>
+<tr>
+<td valign="top"><b>systemArch</b></td>
+<td valign="top"><b>String</b></td>
+<td>Architektura systemu</i></td>
+</tr>
+<tr>
+<td valign="top"><b>systemVendor</b></td>
+<td valign="top"><b>String</b></td>
+<td>Producent systemu</i></td>
+</tr>
+<tr>
+<td valign="top"><b>systemVersion</b></td>
+<td valign="top"><b>String</b></td>
+<td>Werja systemu</i></td>
+</tr>
+</table>
+
 
 ## Monitory
 ### GET /monitors
