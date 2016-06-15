@@ -250,7 +250,7 @@ Body: `null`
 <br>Status: `200 OK`
 
 
-### GET /users/logout
+## GET /users/logout
 
 Metoda służąca do wylogowania się użytkownika.
 
