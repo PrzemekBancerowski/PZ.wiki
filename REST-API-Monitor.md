@@ -74,7 +74,7 @@ HTTP/1.1 200 OK
 Content-Type: application/ json
 Accept: application/json
 
-{"id":231,"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+{"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
 ```
 
 Przykladowy response:
