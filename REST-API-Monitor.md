@@ -86,6 +86,12 @@ https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1
 
 Usuwa metryke sensora
 
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Deleted sensor6 sensor's 1 metric
+```
 
 ## GET /sensors/:sensorId/metrics/:metricsId/measurements
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1/measurements
