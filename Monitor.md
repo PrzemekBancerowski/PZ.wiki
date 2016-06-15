@@ -79,3 +79,8 @@ Jersey jest opensourcowym frameworkiem do tworzenia RESTful webserwisów. RESTfu
 1. cd ${GIT_ROOT}/Monitor/Webservice
 2. mvn clean compile exec:java
 
+## Jak odpalic listener-service monitora (wymagany zainstalowany Maven i JDK8):
+1. cd ${GIT_ROOT}/Monitor/Listener
+2. mvn clean install -Pprod 
+3. cd target
+4. java -jar listener-core-1.2.5.RELEASE.jar 
