@@ -68,6 +68,11 @@ https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1/measurement
 Zwraca wyniki dla metryki sensora
 
 
+## GET /last_measurements 
+https://boiling-refuge-92080.herokuapp.com/last_measurements 
+
+Zwraca ostatnie wyniki metryk
+
 
 ## GET /sensors/{sensorId}
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6
