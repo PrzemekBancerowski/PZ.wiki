@@ -37,12 +37,31 @@ https://boiling-refuge-92080.herokuapp.com/sensors
 
 Zwraca sensory podpiete do monitora
 
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+[
+{"id":"sensor4","sysName":"sensor4name","sysVendor":"vendor4","sysVersion":"v1","systemArch":"arch","cpu":"core3","cpuVendor":"intel","cpuCoreCount":"3","hostName":"host1","Dns":"dns1","CreatedOn":"2000000000"},
+{"id":"sensor5","sysName":"sensor5name","sysVendor":"vendor5","sysVersion":"v1","systemArch":"arch","cpu":"core3","cpuVendor":"intel","cpuCoreCount":"3","hostName":"host1","Dns":"dns1","CreatedOn":"3000000000"}
+]
+
+```
 
 ## GET /sensors/:sensorId/metrics
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics
 
 Zwraca metryki dla podanego sensora
 
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+[
+  {"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230},
+  {"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+]
+```
 
 ## POST /sensors/:sensorId/metrics
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics
@@ -55,6 +74,12 @@ https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1
 
 Zwraca metryke sensora
 
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+{"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+```
 
 ## DELETE /sensors/:sensorId/metrics/:metricId
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1
@@ -67,11 +92,24 @@ https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1/measurement
 
 Zwraca wyniki dla metryki sensora
 
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+[9171592763895402180,7568567626381907751,14234874661850116,750264327483252040,4532790275586805972,2952501478004670765,1985115244300861905]
+```
 
 ## GET /last_measurements 
 https://boiling-refuge-92080.herokuapp.com/last_measurements 
 
 Zwraca ostatnie wyniki metryk
+
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+[9171592763895402180,7568567626381907751,14234874661850116,750264327483252040,4532790275586805972,2952501478004670765,1985115244300861905]
+```
 
 
 ## GET /sensors/{sensorId}
