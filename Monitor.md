@@ -1,4 +1,4 @@
-Uzyte technologie:
+## Uzyte technologie:
 postgresql  
 jetty  
 jackson java  
@@ -8,7 +8,7 @@ jersey java
 
 
 
-Jak odpalic REST-service monitora (wymagany zainstalowany Maven i JDK8):
+## Jak odpalic REST-service monitora (wymagany zainstalowany Maven i JDK8):
 1. cd Monitor/Webservice
 2. mvn clean compile exec:java
 
