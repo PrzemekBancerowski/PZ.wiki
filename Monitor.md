@@ -10,7 +10,7 @@
 
 ### PostgreSQL 
 PostgreSQL jest to opensourcowa relacyjno-obiektowa baza danych, wolna zarówna na użytek własny jak i komercyjny. 
-Podstawowymi klauzulami SQL dzięki którym będzie można już współpracować z bazą danych są: CREATE TABLE, SELECT, INSERT, UPDATE, DELETE.
+Podstawowymi klauzulami SQL dzięki którym można współpracować z bazą danych są: CREATE TABLE, SELECT, INSERT, UPDATE, DELETE.
 Na potrzeby naszego projektu w Monitorze zostały stwrzone dwie poniższe tabele :
 
 `CREATE TABLE SENSOR_DETAILS (
