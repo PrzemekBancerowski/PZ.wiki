@@ -58,8 +58,8 @@ Przykladowy response:
 HTTP/1.1 200 OK
 Content-Type: application/ json
 [
-  {"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230},
-  {"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+  {"id":123,"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230},
+  {"id":333,"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
 ]
 ```
 
@@ -74,14 +74,14 @@ HTTP/1.1 200 OK
 Content-Type: application/ json
 Accept: application/json
 
-{"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+{"id":231,"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
 ```
 
 Przykladowy response:
 ```
 HTTP/1.1 200 OK
 Content-Type: application/ json
-{"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+{"id":123,"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
 ```
 
 ## GET /sensors/:sensorId/metrics/:metricId
@@ -93,7 +93,7 @@ Przykladowy response:
 ```
 HTTP/1.1 200 OK
 Content-Type: application/ json
-{"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+{"id":231,"description":"metric desc","metricType":"SIMPLE","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
 ```
 
 ## DELETE /sensors/:sensorId/metrics/:metricId
