@@ -32,6 +32,43 @@ Content-Type: application/ json
 }
 ```
 
+## GET /sensors
+https://boiling-refuge-92080.herokuapp.com/sensors
+
+Zwraca sensory podpiete do monitora
+
+
+## GET /sensors/:sensorId/metrics
+https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics
+
+Zwraca metryki dla podanego sensora
+
+
+## POST /sensors/:sensorId/metrics
+https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics
+
+Dodaje metryki dla podanego sensora
+
+
+## GET /sensors/:sensorId/metrics/:metricId
+https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1
+
+Zwraca metryke sensora
+
+
+## DELETE /sensors/:sensorId/metrics/:metricId
+https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1
+
+Usuwa metryke sensora
+
+
+## GET /sensors/:sensorId/metrics/:metricsId/measurements
+https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1/measurements
+
+Zwraca wyniki dla metryki sensora
+
+
+
 ## GET /sensors/{sensorId}
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6
 
