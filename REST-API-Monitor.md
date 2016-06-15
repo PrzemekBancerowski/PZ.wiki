@@ -68,6 +68,21 @@ https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics
 
 Dodaje metryki dla podanego sensora
 
+Przykladowy payload:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+Accept: application/json
+
+{"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+```
+
+Przykladowy response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/ json
+{"id":"metricId","description":"metric desc","metricType":"metric type","measure":"metric measure","userId":"user id","interval":100,"windowSize":230}
+```
 
 ## GET /sensors/:sensorId/metrics/:metricId
 https://boiling-refuge-92080.herokuapp.com/sensors/sensor6/metrics/1
