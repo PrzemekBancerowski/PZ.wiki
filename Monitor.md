@@ -1,10 +1,19 @@
 ## Uzyte technologie:
+1. PostgreSQL 9.4.8
+2. JDBC Java
+3. Spring 1.2.5 
+4. Maven
+5. Jetty
+6. Jackson Java 2.0
+7. Jersey Java
+
 
 ### PostgreSQL 
 PostgreSQL jest to opensourcowa relacyjno-obiektowa baza danych, wolna zarówna na użytek własny jak i komercyjny. 
 Podstawowymi klauzulami SQL dzięki którym będzie można już współpracować z bazą danych są: CREATE TABLE, SELECT, INSERT, UPDATE, DELETE.
 Na potrzeby naszego projektu w Monitorze zostały stwrzone dwie poniższe tabele :
-CREATE TABLE SENSOR_DETAILS (
+
+`CREATE TABLE SENSOR_DETAILS (
  id serial primary key,
  sensorId text,
  cpu_value integer,
@@ -18,8 +27,9 @@ CREATE TABLE SENSOR_DETAILS (
  procStopped integer,
  threads integer,
  zombie integer
-);
-	CREATE TABLE SENSOR_METADATA (\n,
+);`
+
+`CREATE TABLE SENSOR_METADATA (
  id serial primary key,
  sensorId text,
  name text,
@@ -32,10 +42,7 @@ CREATE TABLE SENSOR_DETAILS (
  cpu_cache text,
  hostname text,
  dns text
-);
-
-
-W projekcie wykorzystana została wersja PostgreSQL 9.4.8
+);`
 
 ###JDBC Java
 JDBC (Java Database Conectiviti) jest interfejsem pozwalającym połączyć aplikację Javy z zewnętrzną bazą danych za pomocą odpowiednich sterowników. Dużą zaletą JDBC jest łatwość przejścia na inny system bazodanowy, co najczęściej odbywa się bez zmian w kodzie aplikacji lub ze znikomą ich ilością. Polega to zazwyczaj na zmianie sterownika JDBC na taki, który współpracuje z systemem bazodanowym do którego chcemy mieć dostęp w aplikacji.
@@ -46,6 +53,13 @@ User : wpzvaplckvrdhi
 Port : 5432
 Password : NcZlco3bj1ilgSws42m_uwG1Nk
 
+###Spring Java
+Spring Java jest  framework w języku Java dla platformy Java Platform, Enterprise Edition. Spring nie jest ściśle związana z jednym językiem programowania i może być także zastosowana na platformie .NET. Architektura Spring obejmuje wszystkie warstwy aplikacji i podsuwa rozwiązania, które mogą być stosowane zarówno w warstwie prezentacji, jak i w warstwie integracji i warstwie danych.
+W Monitorze wykorzystaliśmy framework Spring do stworzenia aplikacji Listenera. 
+Za pomocą Listener’a nasluchujemy na odpowiednim porcie UDP wiadomości które będą rozsyłać Sensory. Odebrane wiadomości będą obiektami JSON.
+
+### Maven
+Maven jest narzędziem bardzo ułatwiającym budowę oprogramowania na platformie Java. Dzięki temu frameworkowi z łatwością możemy zarządzać bibliotekami, ponieważ narzędzie samo ściąga i pakuje wszystko co jest potrzebne do uruchomienia aplikacji. 
 
 ###Jetty
 Jetty jest darmowym serwerem www oraz kontenerem serwletów Javy. W całości napisana w Javie i rozpowszechniana na licencji Apache 2.0. Rozwój projektu rozpoczął się w 1995 roku. Jego głównymi zaletami jest efektywność oraz duża skalowalność dodatkowo zapewnia nam interfejs HTTP. Jetty jest jednym z najszybszych dostępnych kontenerów serwletów, dzięki czemu znajduje tak duże zastosowanie w wielu dużych projektach, min. AliceBot, BugKill, JIRA.
@@ -58,19 +72,8 @@ Zbiór par nazwa/wartość. W różnych językach jest to implementowane jako ob
 Uporządkowana lista wartości. W większości języków implementuje się to za pomocą tabeli, wektora, listy, lub sekwencji.
 W naszym projekcie tabele baz danych przedstawione w punkcie 1 są dla nas klasami Javy. Dlatego każdy rekord tabeli będzie traktowany jako nowy obiekt Javy. Za pomocą Jackson Java będziemy tak stworzone obiekty mapować na JSON.
 
-W projekcie wykorzystana została wersja Jackson Java 2
-
-###Spring Java
-Spring Java jest  freamworkiem w języku Java dla platformy Java Platform, Enterprise Edition. Spring nie jest ściśle związana z jednym językiem programowania i może być także zastosowana na platformie .NET. Architektura Spring obejmuje wszystkie warstwy aplikacji i podsuwa rozwiązania, które mogą być stosowane zarówno w warstwie prezentacji, jak i w warstwie integracji i warstwie danych.
-W Monitorze wykorzystaliśmy freamwork Spring do stworzenia aplikacji Listenera. 
-Za pomocą Listener’a nasluchujemy na odpowiednim porcie UDP wiadomości które będą rozsyłać Sensory. Odebrane wiadomości będą obiektami JSON.
-
-W projekcie wykorzystana została wersja Spring 1.2.5
-
 ###Jersey Java
 Jersey jest opensourcowym frameworkiem do tworzenia RESTful webserwisów. RESTful web Api jest usługą sieciową która bazuje na protokołe HTTP i wzorcu REST.
-
-
 
 ## Jak odpalic REST-service monitora (wymagany zainstalowany Maven i JDK8):
 1. cd ${GIT_ROOT}/Monitor/Webservice
