@@ -1,4 +1,4 @@
-## Uzyte technologie:
+## Użyte technologie:
 1. PostgreSQL 9.4.8
 2. JDBC Java
 3. Spring 1.2.5 
