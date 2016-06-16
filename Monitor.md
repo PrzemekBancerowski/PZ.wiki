@@ -54,7 +54,7 @@ W projekcie wykorzystaliśmy PostgreSQL JDBC. Stworzony przez nas Monitor łącz
 **Port :** 5432
 **Password :** NcZlco3bj1ilgSws42m_uwG1Nk
 
-### Spring Java 1.2.5
+### Spring 1.2.5
 Spring Java jest frameworkiem stworzonym dla platformy Java Platform Enterprise Edition. Spring nie jest ściśle związany z jednym językiem programowania i może być zastosowany także na platformie .NET. Architektura Spring obejmuje wszystkie warstwy aplikacji i podsuwa rozwiązania, które mogą być stosowane zarówno w warstwie prezentacji, jak i w warstwie integracji i warstwie danych.
 W Monitorze wykorzystaliśmy framework Spring do stworzenia aplikacji Listenera. 
 Za pomocą Listenera nasłuchujemy na odpowiednim porcie UDP wiadomości, które będą rozsyłać Sensory. Odebrane wiadomości będą obiektami JSON.
