@@ -1,6 +1,8 @@
 ### 1. Niezbędne library do kompilacji klienta
 https://www.dropbox.com/s/varw4zstwh2hghm/lib.zip?dl=0
+
 lub wykonywalny jar:
+
 https://www.dropbox.com/s/70v6sjytaenfs8v/AutomatedClient.jar?dl=0
 
 ### 2. Zasada działania
