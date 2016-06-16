@@ -65,7 +65,7 @@ Maven jest narzędziem bardzo ułatwiającym budowę oprogramowania na platformi
 ### Jetty
 Jetty jest darmowym serwerem www oraz kontenerem serwletów Javy. Jest on w całości napisany w Javie i rozpowszechniany na licencji Apache 2.0. Rozwój projektu rozpoczął się w 1995 roku. Jego głównymi zaletami są efektywność oraz duża skalowalność. Dodatkowo zapewnia nam interfejs HTTP. Jetty jest jednym z najszybszych dostępnych kontenerów serwletów, dzięki czemu znajduje tak duże zastosowanie w wielu dużych projektach, m.in. AliceBot, BugKill, JIRA.
 
-### Jackson Java
+### Jackson Java 2.0
 Jackson Java jest to bardzo popularna i wydajna biblioteka Javy do serializowania i mapowania obiektów Javy na obiekty w formacie JSON oraz na odwrót.
 JSON (JavaScript Object Notation) – jest jednym z nieformalnych sposobów wymiany danych komputerowych. JSON jest formatem tekstowym i niezależnym od języków programowania, ale używa konwencji które są znane w takich językach jak : C, C++, C#, Java, JavaScript, Perl, Python – dzięki temu JSON jest idealnym narzędziem do wymianę danych. 
 JSON powstał w oparciu o dwie struktury:
