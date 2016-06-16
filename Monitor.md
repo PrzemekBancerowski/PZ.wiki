@@ -48,11 +48,11 @@ Na potrzeby naszego projektu w Monitorze zostały stworzone dwie poniższe tabel
 JDBC (Java Database Conectiviti) jest interfejsem pozwalającym połączyć aplikację Javy z zewnętrzną bazą danych za pomocą odpowiednich sterowników. Dużą zaletą JDBC jest łatwość przejścia na inny system bazodanowy, co najczęściej odbywa się bez zmian w kodzie aplikacji lub ze znikomą ich ilością. Polega to zazwyczaj na zmianie sterownika JDBC na taki, który współpracuje z systemem bazodanowym do którego chcemy mieć dostęp w aplikacji.
 W projekcie wykorzystaliśmy PostgreSQL JDBC. Stworzony przez nas Monitor łączy się z poniższą bazą danych:
 
-**Host :** ec2-54-235-120-118.compute-1.amazonaws.com
-**Database :** dd5fmjf2ek3hib
-**User :** wpzvaplckvrdhi
-**Port :** 5432
-**Password :** NcZlco3bj1ilgSws42m_uwG1Nk
+>**Host :** ec2-54-235-120-118.compute-1.amazonaws.com
+>**Database :** dd5fmjf2ek3hib
+>**User :** wpzvaplckvrdhi
+>**Port :** 5432
+>**Password :** NcZlco3bj1ilgSws42m_uwG1Nk
 
 ### Spring 1.2.5
 Spring Java jest frameworkiem stworzonym dla platformy Java Platform Enterprise Edition. Spring nie jest ściśle związany z jednym językiem programowania i może być zastosowany także na platformie .NET. Architektura Spring obejmuje wszystkie warstwy aplikacji i podsuwa rozwiązania, które mogą być stosowane zarówno w warstwie prezentacji, jak i w warstwie integracji i warstwie danych.
