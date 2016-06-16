@@ -77,11 +77,11 @@ W naszym projekcie tabele baz danych przedstawione w punkcie 1 są dla nas klasa
 Jersey jest opensource'owym frameworkiem do tworzenia RESTful webserwerów. RESTful WEB Api jest usługą sieciową która bazuje na protokole HTTP i wzorcu REST.
 
 ## Jak odpalić REST-service monitora (wymagany zainstalowany Maven i JDK8):
-1. cd ${GIT_ROOT}/Monitor/Webservice
-2. mvn clean compile exec:java
+1. `cd ${GIT_ROOT}/Monitor/Webservice`
+2. `mvn clean compile exec:java`
 
 ## Jak odpalic listener-service monitora (wymagany zainstalowany Maven i JDK8):
-1. cd ${GIT_ROOT}/Monitor/Listener
-2. mvn clean install -Pprod 
-3. cd target
-4. java -jar listener-core-1.2.5.RELEASE.jar 
+1. `cd ${GIT_ROOT}/Monitor/Listener`
+2. `mvn clean install -Pprod`
+3. `cd target`
+4. `java -jar listener-core-1.2.5.RELEASE.jar`
